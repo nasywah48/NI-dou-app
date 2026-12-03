@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "528584071708",
+    "project_id": "ni-dou-app",
+    "storage_bucket": "ni-dou-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:528584071708:android:9038f3ba2610fa96c29dd9",
+        "android_client_info": {
+          "package_name": "com.example.ni_dou_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "528584071708-a7cjkesavofn06e4ao45doaml7tsuea4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.ni_dou_app",
+            "certificate_hash": "c1f3bf349c128d29a15dc3bdf40dbace25786d4d"
+          }
+        },
+        {
+          "client_id": "528584071708-32njpvr011l359ro6m6ef274q2gb0ttp.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAXH7DcrTquL_ziwHrh1yPej47bbft1i1I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "528584071708-32njpvr011l359ro6m6ef274q2gb0ttp.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
