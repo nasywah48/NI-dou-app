@@ -8,8 +8,9 @@ class Facility {
     required this.stock,
     required this.total,
     required this.icon,
+    required this.imagePath,
   });
-  final String id, name, type;
+  final String id, name, type, imagePath;
   final int stock, total;
   final IconData icon;
 

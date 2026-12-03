@@ -31,9 +31,11 @@ class Report {
     required this.description,
     required this.createdAt,
     required this.status,
+    required this.times,
   });
   final String id, facilityName, description;
   final ReportCategory category;
   final DateTime createdAt;
   final ReportStatus status;
+  final Map<ReportStatus, DateTime> times;
 }

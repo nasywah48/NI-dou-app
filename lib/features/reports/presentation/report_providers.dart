@@ -14,3 +14,8 @@ final reportRepositoryProvider = Provider<ReportRepository>(
 final reportsProvider = StreamProvider.autoDispose<List<Report>>(
   (ref) => ref.watch(reportRepositoryProvider).watch(),
 );
+
+/// Semua laporan, hanya untuk admin.
+final allReportsProvider = StreamProvider.autoDispose<List<Report>>(
+  (ref) => ref.watch(reportRepositoryProvider).watchAll(),
+);

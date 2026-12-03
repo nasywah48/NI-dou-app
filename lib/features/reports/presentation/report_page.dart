@@ -37,13 +37,15 @@ class _ReportPageState extends ConsumerState<ReportPage> {
     }
     setState(() => busy = true);
     try {
+      final now = DateTime.now();
       final report = Report(
-        id: DateTime.now().millisecondsSinceEpoch.toString(),
+        id: now.millisecondsSinceEpoch.toString(),
         facilityName: facility!.name,
         category: category,
         description: desc.text.trim(),
-        createdAt: DateTime.now(),
+        createdAt: now,
         status: ReportStatus.sent,
+        times: {ReportStatus.sent: now},
       );
       await ref.read(reportRepositoryProvider).create(report);
       navigator.pushReplacement(

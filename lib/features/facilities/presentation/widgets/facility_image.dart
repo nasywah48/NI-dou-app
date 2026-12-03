@@ -15,20 +15,29 @@ class FacilityImage extends StatelessWidget {
   final double? width, height;
   final double radius, iconSize;
 
+  Widget _fallback() => Center(
+    child: Icon(
+      facility.icon,
+      size: iconSize,
+      color: AppColors.primary.withValues(alpha: .75),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) => Container(
     width: width,
     height: height,
+    clipBehavior: Clip.antiAlias,
     decoration: BoxDecoration(
       color: AppColors.infoSoft,
       borderRadius: BorderRadius.circular(radius),
     ),
-    child: Center(
-      child: Icon(
-        facility.icon,
-        size: iconSize,
-        color: AppColors.primary.withValues(alpha: .75),
-      ),
-    ),
+    child: facility.imagePath.isEmpty
+        ? _fallback()
+        : Image.asset(
+            facility.imagePath,
+            fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => _fallback(),
+          ),
   );
 }

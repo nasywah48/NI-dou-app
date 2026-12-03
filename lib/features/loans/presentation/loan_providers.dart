@@ -14,3 +14,8 @@ final loanRepositoryProvider = Provider<LoanRepository>(
 final loansProvider = StreamProvider.autoDispose<List<Loan>>(
   (ref) => ref.watch(loanRepositoryProvider).watch(),
 );
+
+/// Semua pinjaman, hanya untuk admin.
+final allLoansProvider = StreamProvider.autoDispose<List<Loan>>(
+  (ref) => ref.watch(loanRepositoryProvider).watchAll(),
+);
