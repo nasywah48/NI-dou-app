@@ -19,11 +19,9 @@ class ManageFacilitiesPage extends ConsumerWidget {
     final stock = TextEditingController(text: '${f?.stock ?? 1}');
     final total = TextEditingController(text: '${f?.total ?? 1}');
     var icon = facilityIcons.entries
-        .firstWhere(
-          (e) => e.value == f?.icon,
-          orElse: () => facilityIcons.entries.first,
-        )
+        .firstWhere((e) => e.value == f?.icon, orElse: () => facilityIcons.entries.first)
         .key;
+    var image = f?.image ?? '';
     var error = '';
     var busy = false;
 
@@ -34,15 +32,8 @@ class ManageFacilitiesPage extends ConsumerWidget {
         builder: (_, setS) {
           Future<void> save() async {
             final s = int.tryParse(stock.text), t = int.tryParse(total.text);
-            if (name.text.trim().isEmpty ||
-                s == null ||
-                t == null ||
-                s < 0 ||
-                s > t) {
-              setS(
-                () =>
-                    error = 'Isi nama, dan stok tidak boleh lebih dari total.',
-              );
+            if (name.text.trim().isEmpty || s == null || t == null || s < 0 || s > t) {
+              setS(() => error = 'Isi nama, dan stok tidak boleh lebih dari total.');
               return;
             }
             setS(() {
@@ -50,17 +41,15 @@ class ManageFacilitiesPage extends ConsumerWidget {
               error = '';
             });
             try {
-              await ref
-                  .read(facilityRepositoryProvider)
-                  .save(
-                    id: f?.id,
-                    name: name.text.trim(),
-                    type: type.text.trim(),
-                    icon: icon,
-                    stock: s,
-                    total: t,
-                    imagePath: facilityImages[icon] ?? '',
-                  );
+              await ref.read(facilityRepositoryProvider).save(
+                id: f?.id,
+                name: name.text.trim(),
+                type: type.text.trim(),
+                icon: icon,
+                image: image,
+                stock: s,
+                total: t,
+              );
               if (sheet.mounted) Navigator.pop(sheet);
             } catch (_) {
               setS(() {
@@ -71,12 +60,7 @@ class ManageFacilitiesPage extends ConsumerWidget {
           }
 
           return Padding(
-            padding: EdgeInsets.fromLTRB(
-              20,
-              20,
-              20,
-              20 + MediaQuery.of(sheet).viewInsets.bottom,
-            ),
+            padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + MediaQuery.of(sheet).viewInsets.bottom),
             child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -84,23 +68,12 @@ class ManageFacilitiesPage extends ConsumerWidget {
                 children: [
                   Text(
                     f == null ? 'Tambah Fasilitas' : 'Edit Fasilitas',
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
                   ),
                   const SizedBox(height: 14),
-                  TextField(
-                    controller: name,
-                    decoration: const InputDecoration(
-                      labelText: 'Nama fasilitas',
-                    ),
-                  ),
+                  TextField(controller: name, decoration: const InputDecoration(labelText: 'Nama fasilitas')),
                   const SizedBox(height: 10),
-                  TextField(
-                    controller: type,
-                    decoration: const InputDecoration(labelText: 'Jenis'),
-                  ),
+                  TextField(controller: type, decoration: const InputDecoration(labelText: 'Jenis')),
                   const SizedBox(height: 10),
                   Row(
                     children: [
@@ -122,6 +95,40 @@ class ManageFacilitiesPage extends ConsumerWidget {
                     ],
                   ),
                   const SizedBox(height: 14),
+                  const Text('Foto', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+                  const SizedBox(height: 8),
+                  SizedBox(
+                    height: 64,
+                    child: FutureBuilder<List<String>>(
+                      future: ref.read(facilityImagesProvider.future),
+                      builder: (_, snap) => ListView(
+                        scrollDirection: Axis.horizontal,
+                        children: [
+                          for (final p in ['', ...?snap.data])
+                            GestureDetector(
+                              onTap: () => setS(() => image = p),
+                              child: Container(
+                                width: 64,
+                                margin: const EdgeInsets.only(right: 8),
+                                clipBehavior: Clip.antiAlias,
+                                decoration: BoxDecoration(
+                                  color: AppColors.line,
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(
+                                    color: image == p ? AppColors.primary : Colors.transparent,
+                                    width: 2,
+                                  ),
+                                ),
+                                child: p.isEmpty
+                                    ? const Icon(Icons.block, color: AppColors.slate)
+                                    : Image.asset(facilityImagePath(p), fit: BoxFit.cover),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
                   Wrap(
                     spacing: 10,
                     children: [
@@ -129,15 +136,8 @@ class ManageFacilitiesPage extends ConsumerWidget {
                         GestureDetector(
                           onTap: () => setS(() => icon = e.key),
                           child: CircleAvatar(
-                            backgroundColor: icon == e.key
-                                ? AppColors.primary
-                                : AppColors.line,
-                            child: Icon(
-                              e.value,
-                              color: icon == e.key
-                                  ? AppColors.white
-                                  : AppColors.slate,
-                            ),
+                            backgroundColor: icon == e.key ? AppColors.primary : AppColors.line,
+                            child: Icon(e.value, color: icon == e.key ? AppColors.white : AppColors.slate),
                           ),
                         ),
                     ],
@@ -147,10 +147,7 @@ class ManageFacilitiesPage extends ConsumerWidget {
                       padding: const EdgeInsets.only(top: 10),
                       child: Text(
                         error,
-                        style: const TextStyle(
-                          color: AppColors.danger,
-                          fontWeight: FontWeight.w600,
-                        ),
+                        style: const TextStyle(color: AppColors.danger, fontWeight: FontWeight.w600),
                       ),
                     ),
                   const SizedBox(height: 16),
@@ -173,14 +170,8 @@ class ManageFacilitiesPage extends ConsumerWidget {
       builder: (d) => AlertDialog(
         title: Text('Hapus ${f.name}?'),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(d, false),
-            child: const Text('Batal'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(d, true),
-            child: const Text('Hapus'),
-          ),
+          TextButton(onPressed: () => Navigator.pop(d, false), child: const Text('Batal')),
+          TextButton(onPressed: () => Navigator.pop(d, true), child: const Text('Hapus')),
         ],
       ),
     );
@@ -205,13 +196,7 @@ class ManageFacilitiesPage extends ConsumerWidget {
               children: [
                 StatusChip(label, tone: tone),
                 const SizedBox(height: 4),
-                Text(
-                  f.name,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
+                Text(f.name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                 Text(
                   '${f.type} · Stok ${f.stock} dari ${f.total}',
                   style: const TextStyle(fontSize: 11, color: AppColors.slate),
@@ -219,21 +204,11 @@ class ManageFacilitiesPage extends ConsumerWidget {
                 const SizedBox(height: 8),
                 Row(
                   children: [
-                    _Mini(
-                      'Hapus',
-                      Icons.delete_outline,
-                      AppColors.dangerSoft,
-                      AppColors.danger,
-                      () => _delete(context, ref, f),
-                    ),
+                    _Mini('Hapus', Icons.delete_outline, AppColors.dangerSoft, AppColors.danger,
+                        () => _delete(context, ref, f)),
                     const SizedBox(width: 8),
-                    _Mini(
-                      'Edit',
-                      Icons.edit_outlined,
-                      AppColors.warningSoft,
-                      AppColors.warning,
-                      () => _form(context, ref, f),
-                    ),
+                    _Mini('Edit', Icons.edit_outlined, AppColors.warningSoft, AppColors.warning,
+                        () => _form(context, ref, f)),
                   ],
                 ),
               ],
@@ -257,10 +232,7 @@ class ManageFacilitiesPage extends ConsumerWidget {
                         padding: EdgeInsets.fromLTRB(20, 16, 20, 8),
                         child: Text(
                           'Kelola Fasilitas',
-                          style: TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.w700,
-                          ),
+                          style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
                         ),
                       )
                     : const PageHeader('Kelola Fasilitas'),
@@ -279,26 +251,22 @@ class ManageFacilitiesPage extends ConsumerWidget {
             ],
           ),
           Expanded(
-            child: ref
-                .watch(facilitiesProvider)
-                .when(
-                  data: (items) => items.isEmpty
-                      ? const Center(child: Text('Belum ada fasilitas.'))
-                      : ListView(
-                          padding: const EdgeInsets.fromLTRB(20, 8, 20, 120),
-                          children: [
-                            for (final f in items)
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 14),
-                                child: _card(context, ref, f),
-                              ),
-                          ],
-                        ),
-                  loading: () =>
-                      const Center(child: CircularProgressIndicator()),
-                  error: (_, _) =>
-                      const Center(child: Text('Gagal memuat fasilitas.')),
-                ),
+            child: ref.watch(facilitiesProvider).when(
+              data: (items) => items.isEmpty
+                  ? const Center(child: Text('Belum ada fasilitas.'))
+                  : ListView(
+                      padding: const EdgeInsets.fromLTRB(20, 8, 20, 120),
+                      children: [
+                        for (final f in items)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 14),
+                            child: _card(context, ref, f),
+                          ),
+                      ],
+                    ),
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (_, _) => const Center(child: Text('Gagal memuat fasilitas.')),
+            ),
           ),
         ],
       ),
@@ -318,23 +286,13 @@ class _Mini extends StatelessWidget {
     onTap: onTap,
     child: Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(12),
-      ),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(12)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(icon, size: 12, color: fg),
           const SizedBox(width: 4),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
-              color: fg,
-            ),
-          ),
+          Text(label, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: fg)),
         ],
       ),
     ),

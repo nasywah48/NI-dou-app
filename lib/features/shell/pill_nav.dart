@@ -6,15 +6,15 @@ typedef NavItem = ({IconData icon, String label});
 const userNavItems = <NavItem>[
   (icon: Icons.home_outlined, label: 'Home'),
   (icon: Icons.event_available_outlined, label: 'Pinjam'),
-  (icon: Icons.assessment_outlined, label: 'Laporan'),
+  (icon: Icons.description_outlined, label: 'Laporan'),
   (icon: Icons.account_circle_outlined, label: 'Profil'),
 ];
 
 const adminNavItems = <NavItem>[
   (icon: Icons.home_outlined, label: 'Beranda'),
   (icon: Icons.event_available_outlined, label: 'Pinjaman'),
-  (icon: Icons.assessment_outlined, label: 'Laporan'),
-  (icon: Icons.grid_view_rounded, label: 'Fasilitas'),
+  (icon: Icons.description_outlined, label: 'Laporan'),
+  (icon: Icons.grid_view_outlined, label: 'Fasilitas'),
   (icon: Icons.account_circle_outlined, label: 'Profil'),
 ];
 
@@ -35,11 +35,11 @@ class PillNav extends StatelessWidget {
     child: Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
       child: Container(
-        height: 66,
-        padding: const EdgeInsets.all(7),
+        height: 62,
+        padding: const EdgeInsets.symmetric(horizontal: 8),
         decoration: BoxDecoration(
           color: AppColors.white.withValues(alpha: .92),
-          borderRadius: BorderRadius.circular(33),
+          borderRadius: BorderRadius.circular(31),
           boxShadow: [
             BoxShadow(
               color: AppColors.primary.withValues(alpha: .14),
@@ -49,21 +49,25 @@ class PillNav extends StatelessWidget {
           ],
         ),
         child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             for (var i = 0; i < items.length; i++)
-              Expanded(
-                flex: index == i ? (items.length > 4 ? 4 : 3) : 2,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => onChanged(i),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 250),
-                    curve: Curves.easeOutCubic,
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => onChanged(i),
+                child: AnimatedSize(
+                  duration: const Duration(milliseconds: 250),
+                  curve: Curves.easeOutCubic,
+                  child: Container(
+                    height: 46,
+                    constraints: const BoxConstraints(minWidth: 46),
+                    padding: EdgeInsets.symmetric(horizontal: index == i ? 14 : 0),
                     decoration: BoxDecoration(
                       color: index == i ? AppColors.primary : Colors.transparent,
-                      borderRadius: BorderRadius.circular(26),
+                      borderRadius: BorderRadius.circular(23),
                     ),
                     child: Row(
+                      mainAxisSize: MainAxisSize.min,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(
