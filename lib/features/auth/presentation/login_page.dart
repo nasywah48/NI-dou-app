@@ -55,8 +55,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     }
   }
 
-  void soon() => ScaffoldMessenger.of(context)
-      .showSnackBar(const SnackBar(content: Text('Segera hadir.')));
+  void soon() =>
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Segera hadir.')));
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -94,7 +95,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       const SizedBox(height: 22),
                       const Text('Email', style: _label),
                       const SizedBox(height: 8),
-                      TextField(controller: email, keyboardType: TextInputType.emailAddress),
+                      TextField(
+                        controller: email,
+                        keyboardType: TextInputType.emailAddress,
+                      ),
                       const SizedBox(height: 16),
                       const Text('Kata sandi', style: _label),
                       const SizedBox(height: 8),
@@ -107,7 +111,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       ),
                       Align(
                         alignment: Alignment.centerRight,
-                        child: TextButton(onPressed: soon, child: const Text('Lupa sandi?')),
+                        child: TextButton(
+                          onPressed: soon,
+                          child: const Text('Lupa sandi?'),
+                        ),
                       ),
                       if (error != null)
                         Padding(

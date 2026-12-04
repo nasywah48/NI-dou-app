@@ -160,7 +160,7 @@ class _FeaturedCard extends StatelessWidget {
       children: [
         Stack(
           children: [
-            FacilityImage(facility, height: 170, iconSize: 72),
+            FacilityImage(facility, width: double.infinity, height: 170, iconSize: 72),
             Positioned(
               top: 10,
               right: 10,

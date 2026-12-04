@@ -18,26 +18,24 @@ class FacilityImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fallback = Center(
-      child: Icon(facility.icon, size: iconSize, color: AppColors.primary.withValues(alpha: .75)),
+    final placeholder = ColoredBox(
+      color: AppColors.line,
+      child: Center(child: Icon(Icons.image_outlined, size: iconSize, color: AppColors.slate)),
     );
-    return Container(
-      width: width,
-      height: height,
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: AppColors.infoSoft,
-        borderRadius: BorderRadius.circular(radius),
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(radius),
+      child: SizedBox(
+        width: width,
+        height: height,
+        child: facility.image.isEmpty
+            ? placeholder
+            : Image.asset( 
+                facilityImagePath(facility.image),
+                fit: BoxFit.cover,
+                cacheWidth: 700,
+                errorBuilder: (_, _, _) => placeholder,
+              ),
       ),
-      child: facility.image.isEmpty
-          ? fallback
-          : Image.asset(
-              facilityImagePath(facility.image),
-              fit: BoxFit.cover,
-              width: double.infinity,
-              height: double.infinity,
-              errorBuilder: (_, _, _) => fallback,
-            ),
     );
   }
 }
